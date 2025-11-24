@@ -1,0 +1,79 @@
+<!-- src/app/features/auth/components/login/login.html -->
+<div
+  class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4"
+>
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-md p-8">
+    <!-- Icono -->
+    <div class="flex justify-center mb-6">
+      <div class="bg-indigo-600 p-3 rounded-full">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m12-10a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="text-3xl font-bold text-center text-gray-800 dark:text-white mb-2">Welcome back</h1>
+    <p class="text-gray-600 dark:text-gray-400 text-center mb-8">Sign in to manage users</p>
+
+    <form class="space-y-6" (ngSubmit)="onSubmit()">
+      <!-- Error -->
+      <div
+        *ngIf="error"
+        class="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg"
+      >
+        {{ error }}
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <!-- Password + Forgot -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+          >Password</label
+        >
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+          placeholder="••••••••"
+        />
+
+        <div class="flex justify-end mt-2">
+          <button
+            type="button"
+            class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+            (click)="goToForgotPassword()"
+          >
+            Forgot your password?
+          </button>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        [disabled]="loading"
+        class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 disabled:opacity-70 disabled:cursor-not-allowed transition"
+      >
+        <span *ngIf="!loading">Sign in</span>
+        <span *ngIf="loading">Signing in...</span>
+      </button>
+    </form>
+  </div>
+</div>

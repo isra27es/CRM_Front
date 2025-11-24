@@ -1,0 +1,107 @@
+<!-- src/app/features/auth/components/Recover/code-recovery.html -->
+<div
+  class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4"
+>
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-md p-8">
+    <div class="flex justify-center mb-6">
+      <div class="bg-indigo-600 p-3 rounded-full">
+        <!-- Icono simple sin librerías extras -->
+        <span class="text-white text-2xl">🔒</span>
+      </div>
+    </div>
+
+    <h1 class="text-3xl font-bold text-center text-gray-800 dark:text-white mb-2">
+      Change Password
+    </h1>
+    <p class="text-gray-600 dark:text-gray-400 text-center mb-6">
+      Create a new password for your account
+    </p>
+
+    <!-- Mensajes -->
+    <div *ngIf="errorMessage" class="mb-4 text-sm text-red-600 text-center">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="mb-4 text-sm text-green-600 text-center">
+      {{ successMessage }}
+    </div>
+
+    <form class="space-y-6" (ngSubmit)="updatePassword()">
+      <!-- New password -->
+      <div>
+        <label
+          for="newPassword"
+          class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+        >
+          New Password
+        </label>
+
+        <div class="relative">
+          <input
+            id="newPassword"
+            name="newPassword"
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="newPassword"
+            required
+            class="w-full px-4 py-3 pr-16 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+            placeholder="Enter new password"
+          />
+
+          <button
+            type="button"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.title]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            <span class="text-xs font-semibold">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </span>
+          </button>
+        </div>
+
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+          Must be at least 8 characters with uppercase, lowercase, and numbers.
+        </p>
+      </div>
+
+      <!-- Confirm new password -->
+      <div>
+        <label
+          for="confirmPassword"
+          class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+        >
+          Confirm New Password
+        </label>
+        <input
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          required
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+          placeholder="Confirm new password"
+        />
+      </div>
+
+      <!-- Botón actualizar -->
+      <button
+        type="submit"
+        class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
+        [disabled]="loading"
+      >
+        <span *ngIf="!loading">Update Password</span>
+        <span *ngIf="loading">Updating...</span>
+      </button>
+
+      <!-- Cancelar -->
+      <button
+        type="button"
+        (click)="backToLogin()"
+        class="w-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+      >
+        Cancel
+      </button>
+    </form>
+  </div>
+</div>

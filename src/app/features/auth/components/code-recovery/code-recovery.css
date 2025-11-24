@@ -1,0 +1,77 @@
+import { Component, inject } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../../core/services/auth';
+
+@Component({
+  selector: 'app-reset-password',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './reset-password.html',
+})
+export class ResetPasswordComponent {
+  private route = inject(ActivatedRoute);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  userId = '';
+  token = '';
+
+  newPassword = '';
+  confirmPassword = '';
+
+  showPassword = false;
+
+  loading = false;
+  message = '';
+  error = '';
+
+  constructor() {
+    this.userId = this.route.snapshot.queryParamMap.get('userId') || '';
+    this.token = this.route.snapshot.queryParamMap.get('token') || '';
+  }
+
+  updatePassword() {
+    this.error = '';
+    this.message = '';
+
+    if (!this.newPassword || !this.confirmPassword) {
+      this.error = 'Both fields are required';
+      return;
+    }
+
+    if (this.newPassword !== this.confirmPassword) {
+      this.error = 'Passwords do not match';
+      return;
+    }
+
+    const payload = {
+      userId: this.userId,
+      token: this.token,
+      newPassword: this.newPassword,
+    };
+
+    this.loading = true;
+
+    this.authService.resetPassword(payload).subscribe({
+      next: (res) => {
+        this.message = res.message || 'Password updated successfully!';
+        this.loading = false;
+
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 2000);
+      },
+      error: (err) => {
+        this.error =
+          err.error?.message || 'Failed to update password. Try again.';
+        this.loading = false;
+      },
+    });
+  }
+
+  goBack() {
+    this.router.navigate(['/login']);
+  }
+}
