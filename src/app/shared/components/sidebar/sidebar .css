@@ -1,0 +1,30 @@
+/* Animación suave para el sidebar en móviles */
+aside {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Custom scrollbar */
+nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+nav::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+nav::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+.dark nav::-webkit-scrollbar-thumb {
+  background: #4a5568;
+}
+
+.dark nav::-webkit-scrollbar-thumb:hover {
+  background: #718096;
+}

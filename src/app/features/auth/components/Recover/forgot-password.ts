@@ -30,6 +30,12 @@ export class ForgotPasswordComponent {
 
     this.loading = true;
 
+    const payload: ForgotPasswordRequest = {
+      email: this.email,
+      // esta URL es la que usará el back para construir el link del correo
+      resetBaseUrl: 'http://localhost:4200/recover-password',
+    };
+
     this.authService.forgotPassword(this.email).subscribe({
       next: (res) => {
         this.message = res.message || 'If the email exists, we sent a recovery link.';

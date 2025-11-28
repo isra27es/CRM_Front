@@ -29,3 +29,7 @@ export interface ForgotPasswordRequest {
   email: string;
   resetBaseUrl?: string;
 }
+
+export interface ChangePasswordRequest {
+  newPassword: string;
+}

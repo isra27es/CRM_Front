@@ -6,11 +6,12 @@ import { User } from '../../../../core/models/user.model';
 import { HeaderComponent } from '../../../../shared/components/header/header';
 import { LoadingSpinner } from '../../../../shared/components/loading-spinner/loading-spinner';
 import { UserForm } from '../user-form/user-form';
+import { SidebarComponent } from '../../../../shared/components/sidebar/sidebar';
 
 @Component({
   selector: 'app-user-list',
   standalone: true,
-  imports: [CommonModule, HeaderComponent, LoadingSpinner, UserForm],
+  imports: [CommonModule, HeaderComponent, LoadingSpinner, UserForm, SidebarComponent],
   templateUrl: './user-list.html',
   styleUrl: './user-list.css',
 })
@@ -35,7 +36,6 @@ export class UserList implements OnInit {
     this.loading = true;
     this.userService.getUsers(page, this.pageSize).subscribe({
       next: (response) => {
-
         this.users = response.data ?? [];
         this.total = response.totalItems;
         this.page = response.page;

@@ -4,13 +4,25 @@ import { UserList } from './features/users/components/user-list/user-list';
 import { authGuard } from './core/guards/auth-guard';
 import { ForgotPasswordComponent } from './features/auth/components/Recover/forgot-password';
 import { ResetPasswordComponent } from './features/auth/components/code-recovery/code-recovery';
+import { SendEmailComponent } from './features/email/send-email/send-email';
+import { ChangePasswordComponent } from './features/auth/components/change-password/change-password.component';
 export const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  // ======== RUTAS PÚBLICAS (SIN GUARD) ========
   {
     path: 'login',
-    loadComponent: () =>
-      import('./features/auth/components/login/login').then((m) => m.LoginComponent),
+    component: LoginComponent,
   },
+  {
+    path: 'forgot-password',
+    component: ForgotPasswordComponent,
+  },
+  {
+    // esta es la que viene en el link del correo
+    path: 'recover-password',
+    component: ResetPasswordComponent,
+  },
+
+  // ======== RUTAS PROTEGIDAS (CON GUARD) ========
   {
     path: 'users',
     canActivate: [authGuard],
@@ -18,24 +30,23 @@ export const routes: Routes = [
       import('./features/users/components/user-list/user-list').then((m) => m.UserList),
   },
   {
-    path: 'recover-password',
-    // 👇 IMPORTA TU COMPONENTE DE CAMBIO DE CONTRASEÑA
+    path: 'change-password',
+    canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/auth/components/code-recovery/code-recovery').then(
-        (m) => m.ResetPasswordComponent
+      import('./features/auth/components/change-password/change-password.component').then(
+        (m) => m.ChangePasswordComponent
       ),
   },
   {
-    path: 'forgot-password',
+    path: 'send-email',
     loadComponent: () =>
-      import('./features/auth/components/Recover/forgot-password').then(
-        (m) => m.ForgotPasswordComponent
-      ),
+      import('./features/email/send-email/send-email').then((m) => m.SendEmailComponent),
+    canActivate: [authGuard],
   },
-  { path: '**', redirectTo: '/login' },
+
+  // ======== CUALQUIER OTRA → LOGIN =========
   {
-    path: '',
-    redirectTo: '/login',
-    pathMatch: 'full',
+    path: '**',
+    redirectTo: 'login',
   },
 ];

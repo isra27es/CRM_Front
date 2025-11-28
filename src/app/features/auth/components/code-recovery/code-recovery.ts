@@ -1,8 +1,8 @@
 // src/app/features/auth/components/Recover/code-recovery.ts
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
 import { ResetPasswordRequest } from '../../../../core/models/auth.model';
 
@@ -13,6 +13,7 @@ import { ResetPasswordRequest } from '../../../../core/models/auth.model';
   templateUrl: './code-recovery.html',
 })
 export class ResetPasswordComponent implements OnInit {
+  // ====== campos que usa el HTML ======
   newPassword = '';
   confirmPassword = '';
   showPassword = false;
@@ -21,38 +22,52 @@ export class ResetPasswordComponent implements OnInit {
   errorMessage = '';
   successMessage = '';
 
+  // ====== datos que vienen desde el link del correo ======
   private userId = '';
   private token = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  // inyección de dependencias
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private authService = inject(AuthService);
 
   ngOnInit(): void {
-    const params = new URLSearchParams(window.location.search);
-    this.userId = params.get('userId') ?? '';
-    this.token = params.get('token') ?? '';
+    // Leemos los query params: ?userId=...&token=...
+    this.userId = this.route.snapshot.queryParamMap.get('userId') ?? '';
+    this.token = this.route.snapshot.queryParamMap.get('token') ?? '';
 
     if (!this.userId || !this.token) {
-      this.errorMessage = 'Enlace inválido o incompleto.';
+      this.errorMessage = 'Invalid or missing recovery link.';
     }
   }
 
+  // ====== toggle del ojito "Show / Hide" ======
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
 
+  // ====== enviar nueva contraseña al backend ======
   updatePassword(): void {
+    this.errorMessage = '';
+    this.successMessage = '';
+
     if (!this.userId || !this.token) {
-      this.errorMessage = 'Enlace inválido. Solicita un nuevo correo de recuperación.';
+      this.errorMessage = 'Invalid recovery link.';
       return;
     }
 
-    if (!this.newPassword || this.newPassword.length < 8) {
-      this.errorMessage = 'La contraseña debe tener al menos 8 caracteres.';
+    if (!this.newPassword || !this.confirmPassword) {
+      this.errorMessage = 'Please fill in both password fields.';
       return;
     }
 
     if (this.newPassword !== this.confirmPassword) {
-      this.errorMessage = 'Las contraseñas no coinciden.';
+      this.errorMessage = 'Passwords do not match.';
+      return;
+    }
+
+    if (this.newPassword.length < 8) {
+      this.errorMessage = 'Password must be at least 8 characters long.';
       return;
     }
 
@@ -63,22 +78,22 @@ export class ResetPasswordComponent implements OnInit {
     };
 
     this.loading = true;
-    this.errorMessage = '';
-    this.successMessage = '';
 
     this.authService.resetPassword(payload).subscribe({
-      next: () => {
+      next: (res) => {
         this.loading = false;
-        this.successMessage = 'Contraseña actualizada correctamente. Serás redirigido al login.';
-        setTimeout(() => this.router.navigate(['/login']), 2000);
+        this.successMessage = res.message || 'Password updated successfully. You can now log in.';
+        // opcional: redirigir al login después de unos segundos
+        setTimeout(() => this.router.navigate(['/login']), 1500);
       },
       error: (err) => {
         this.loading = false;
-        this.errorMessage = err?.error?.message ?? 'Error al actualizar la contraseña.';
+        this.errorMessage = err?.error?.message || 'Error updating password. Try again later.';
       },
     });
   }
 
+  // ====== botón Cancel ======
   backToLogin(): void {
     this.router.navigate(['/login']);
   }

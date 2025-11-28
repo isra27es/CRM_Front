@@ -9,6 +9,7 @@ import {
   LoginResponse,
   ForgotPasswordRequest,
   ResetPasswordRequest,
+  ChangePasswordRequest,
 } from '../models/auth.model';
 import { environment } from '../../../environments/environment';
 import { ApiResponse } from '../models/api-response.model';
@@ -108,5 +109,12 @@ export class AuthService {
    */
   resetPassword(payload: ResetPasswordRequest) {
     return this.http.post<ApiResponse<null>>(`${environment.apiUrl}/users/reset-password`, payload);
+  }
+
+  changePassword(payload: ChangePasswordRequest): Observable<ApiResponse<null>> {
+    return this.http.post<ApiResponse<null>>(
+      `${environment.apiUrl}/users/change-password`,
+      payload
+    );
   }
 }
