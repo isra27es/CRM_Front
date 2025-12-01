@@ -4,9 +4,6 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { User, UserCreateDto, UserRole, UserStatus, UserUpdateDto } from '../models/user.model';
 import { ApiResponse, PaginatedResponse } from '../models/api-response.model';
-//import { environment } from 'src/environments/environment';
-//import { User, UserCreateDto, UserUpdateDto } from '../models/user.models';
-//import { ApiResponse, PaginatedResponse } from '../models/api.models';
 
 @Injectable({
   providedIn: 'root',

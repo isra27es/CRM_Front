@@ -1,79 +1,279 @@
-<!-- src/app/features/auth/components/login/login.html -->
 <div
-  class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4"
+  class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 dark:from-gray-950 dark:via-gray-900 dark:to-indigo-950 flex items-center justify-center p-4 overflow-hidden relative"
 >
-  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-md p-8">
-    <!-- Icono -->
-    <div class="flex justify-center mb-6">
-      <div class="bg-indigo-600 p-3 rounded-full">
-        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m12-10a4 4 0 11-8 0 4 4 0 018 0z"
-          />
-        </svg>
-      </div>
-    </div>
+  <!-- Elementos decorativos de fondo con animación -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div
+      class="absolute -top-40 -right-40 w-80 h-80 bg-indigo-200 dark:bg-indigo-900/30 rounded-full blur-3xl opacity-50 animate-blob"
+    ></div>
+    <div
+      class="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-200 dark:bg-purple-900/30 rounded-full blur-3xl opacity-50 animate-blob animation-delay-2000"
+    ></div>
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-100 dark:bg-blue-900/20 rounded-full blur-3xl opacity-30 animate-blob animation-delay-4000"
+    ></div>
+  </div>
 
-    <h1 class="text-3xl font-bold text-center text-gray-800 dark:text-white mb-2">Welcome back</h1>
-    <p class="text-gray-600 dark:text-gray-400 text-center mb-8">Sign in to manage users</p>
-
-    <form class="space-y-6" (ngSubmit)="onSubmit()">
-      <!-- Error -->
-      <div
-        *ngIf="error"
-        class="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg"
-      >
-        {{ error }}
-      </div>
-
-      <!-- Email -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
-        <input
-          type="email"
-          [(ngModel)]="email"
-          name="email"
-          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-          placeholder="you@example.com"
-        />
-      </div>
-
-      <!-- Password + Forgot -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-          >Password</label
-        >
-        <input
-          type="password"
-          [(ngModel)]="password"
-          name="password"
-          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-          placeholder="••••••••"
-        />
-
-        <div class="flex justify-end mt-2">
-          <button
-            type="button"
-            class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
-            (click)="goToForgotPassword()"
+  <!-- Card principal -->
+  <div class="relative w-full max-w-md animate-fade-in-up">
+    <!-- Card con efecto de elevación -->
+    <div
+      class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-3xl shadow-2xl shadow-indigo-500/10 dark:shadow-indigo-500/5 border border-white/20 dark:border-gray-700/50 p-10 transition-all duration-500 hover:shadow-indigo-500/20"
+    >
+      <!-- Logo / Icono animado -->
+      <div class="flex justify-center mb-8">
+        <div class="relative group">
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity duration-500 animate-pulse-slow"
+          ></div>
+          <div
+            class="relative bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-2xl transform transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3"
           >
-            Forgot your password?
-          </button>
+            <svg
+              class="w-10 h-10 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+              />
+            </svg>
+          </div>
         </div>
       </div>
 
-      <!-- Submit -->
-      <button
-        type="submit"
-        [disabled]="loading"
-        class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 disabled:opacity-70 disabled:cursor-not-allowed transition"
-      >
-        <span *ngIf="!loading">Sign in</span>
-        <span *ngIf="loading">Signing in...</span>
-      </button>
-    </form>
+      <!-- Título con animación de entrada -->
+      <div class="text-center mb-8 animate-fade-in animation-delay-200">
+        <h1
+          class="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent mb-2"
+        >
+          Welcome back
+        </h1>
+        <p class="text-gray-500 dark:text-gray-400 text-sm">Sign in to continue</p>
+      </div>
+
+      <!-- Formulario -->
+      <form class="space-y-6" (ngSubmit)="onSubmit()">
+        <!-- Mensaje de error con animación -->
+        <div
+          *ngIf="error"
+          class="bg-red-50 dark:bg-red-900/30 border border-red-100 dark:border-red-800 text-red-600 dark:text-red-400 text-sm px-4 py-3 rounded-xl flex items-center gap-3 animate-shake"
+          role="alert"
+        >
+          <svg
+            class="w-5 h-5 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            />
+          </svg>
+          <span>{{ error }}</span>
+        </div>
+
+        <!-- Campo Email -->
+        <div class="space-y-2 animate-fade-in animation-delay-300">
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Email
+          </label>
+          <div class="relative group">
+            <div
+              class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl opacity-0 group-focus-within:opacity-100 blur transition-opacity duration-300 -z-10"
+            ></div>
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 text-gray-400 dark:text-gray-500 transition-colors group-focus-within:text-indigo-500"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                  />
+                </svg>
+              </span>
+              <input
+                id="email"
+                type="email"
+                [(ngModel)]="email"
+                name="email"
+                class="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 dark:focus:border-indigo-400 transition-all duration-300"
+                placeholder="tu@email.com"
+                autocomplete="email"
+                aria-required="true"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="space-y-2 animate-fade-in animation-delay-400">
+          <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            Password
+          </label>
+          <div class="relative group">
+            <div
+              class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl opacity-0 group-focus-within:opacity-100 blur transition-opacity duration-300 -z-10"
+            ></div>
+            <div class="relative flex items-center">
+              <span
+                class="absolute left-4 text-gray-400 dark:text-gray-500 transition-colors group-focus-within:text-indigo-500"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
+                  />
+                </svg>
+              </span>
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                [(ngModel)]="password"
+                name="password"
+                class="w-full pl-12 pr-12 py-3.5 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 dark:focus:border-indigo-400 transition-all duration-300"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                aria-required="true"
+              />
+              <button
+                type="button"
+                (click)="showPassword = !showPassword"
+                aria-label="Toggle password visibility"
+                class="absolute right-4 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                [attr.title]="showPassword ? 'Hide password' : 'Show password'"
+              >
+                <svg
+                  *ngIf="!showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <svg
+                  *ngIf="showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Olvidé mi contraseña -->
+          <div class="flex justify-end pt-1">
+            <button
+              type="button"
+              class="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium transition-colors hover:underline underline-offset-4"
+              (click)="goToForgotPassword()"
+            >
+              Forgot your password?
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón Submit -->
+        <div class="pt-2 animate-fade-in animation-delay-500">
+          <button type="submit" [disabled]="loading" class="relative w-full group">
+            <!-- Efecto de brillo en hover -->
+            <div
+              class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl blur opacity-60 group-hover:opacity-100 transition duration-500 group-disabled:opacity-30"
+            ></div>
+            <div
+              class="relative w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3.5 rounded-xl font-semibold transition-all duration-300 group-hover:shadow-lg group-hover:shadow-indigo-500/30 group-disabled:cursor-not-allowed group-active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <!-- Spinner de carga -->
+              <svg
+                *ngIf="loading"
+                class="w-5 h-5 animate-spin"
+                fill="none"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
+              <span>{{ loading ? 'Signing in...' : 'Sign in' }}</span>
+              <svg
+                *ngIf="!loading"
+                class="w-5 h-5 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
+            </div>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>

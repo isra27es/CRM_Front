@@ -1,11 +1,9 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/components/login/login';
-import { UserList } from './features/users/components/user-list/user-list';
 import { authGuard } from './core/guards/auth-guard';
 import { ForgotPasswordComponent } from './features/auth/components/Recover/forgot-password';
 import { ResetPasswordComponent } from './features/auth/components/code-recovery/code-recovery';
-import { SendEmailComponent } from './features/email/send-email/send-email';
-import { ChangePasswordComponent } from './features/auth/components/change-password/change-password.component';
+
 export const routes: Routes = [
   // ======== RUTAS PÚBLICAS (SIN GUARD) ========
   {
@@ -42,6 +40,18 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/email/send-email/send-email').then((m) => m.SendEmailComponent),
     canActivate: [authGuard],
+  },
+  {
+    path: 'emails',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/email/email-list/email-list').then((m) => m.EmailListComponent),
+  },
+  {
+    path: 'emails/user/:userId',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/email/email-list/email-list').then((m) => m.EmailListComponent),
   },
 
   // ======== CUALQUIER OTRA → LOGIN =========
