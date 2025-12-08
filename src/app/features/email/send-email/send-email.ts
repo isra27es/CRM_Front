@@ -120,16 +120,16 @@ export class SendEmailComponent implements OnInit {
   }
 
   onSubmit(): void {
-    // Validación
+    // Validation
     if (!this.emailData.to || !this.emailData.subject || !this.emailData.body) {
-      this.error = 'Por favor completa todos los campos';
+      this.error = 'Please fill in all fields';
       return;
     }
 
-    // Validar formato de email
+    // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(this.emailData.to)) {
-      this.error = 'Por favor ingresa un email válido';
+      this.error = 'Please enter a valid email address';
       return;
     }
 
@@ -173,7 +173,7 @@ export class SendEmailComponent implements OnInit {
 
   private handleError(err: any): void {
     this.loading = false;
-    this.error = err.error?.message || err.error?.error || 'Error al enviar el correo';
+    this.error = err.error?.message || err.error?.error || 'Error sending email';
     console.error('Error sending email:', err);
   }
 

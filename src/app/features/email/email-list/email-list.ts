@@ -113,7 +113,7 @@ export class EmailListComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        this.error = err.error?.message || 'Error al cargar los correos';
+        this.error = err.error?.message || 'Error loading emails';
         this.loading = false;
         console.error('Error loading emails:', err);
       },
@@ -153,7 +153,7 @@ export class EmailListComponent implements OnInit {
 
     this.emailService.resendEmail(email.id).subscribe({
       next: () => {
-        this.success = '¡Correo reenviado exitosamente!';
+        this.success = 'Email resent successfully!';
         this.loadEmails();
         if (this.userId) {
           this.loadStatsByUser(this.userId);
@@ -163,7 +163,7 @@ export class EmailListComponent implements OnInit {
         setTimeout(() => (this.success = ''), 3000);
       },
       error: (err) => {
-        this.error = err.error?.message || 'Error al reenviar el correo';
+        this.error = err.error?.message || 'Error resending email';
         setTimeout(() => (this.error = ''), 5000);
       },
     });
@@ -186,7 +186,7 @@ export class EmailListComponent implements OnInit {
     this.deleting = true;
     this.emailService.deleteEmail(this.emailToDelete.id).subscribe({
       next: () => {
-        this.success = '¡Correo eliminado exitosamente!';
+        this.success = 'Email deleted successfully!';
         this.showDeleteModal = false;
         this.emailToDelete = null;
         this.deleting = false;
@@ -199,7 +199,7 @@ export class EmailListComponent implements OnInit {
         setTimeout(() => (this.success = ''), 3000);
       },
       error: (err) => {
-        this.error = err.error?.message || 'Error al eliminar el correo';
+        this.error = err.error?.message || 'Error deleting email';
         this.deleting = false;
         setTimeout(() => (this.error = ''), 5000);
       },
@@ -240,11 +240,11 @@ export class EmailListComponent implements OnInit {
   getStatusText(status: string): string {
     switch (status) {
       case 'Sent':
-        return 'Enviado';
+        return 'Sent';
       case 'Failed':
-        return 'Fallido';
+        return 'Failed';
       case 'Pending':
-        return 'Pendiente';
+        return 'Pending';
       default:
         return status;
     }
@@ -252,7 +252,7 @@ export class EmailListComponent implements OnInit {
 
   formatDate(date: Date | string | undefined): string {
     if (!date) return '-';
-    return new Date(date).toLocaleString('es-MX', {
+    return new Date(date).toLocaleString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
